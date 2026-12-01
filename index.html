@@ -1,0 +1,1699 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>McSavior 麥當勞月底救星｜預算飽足感最大化配餐器</title>
+  <style>
+    :root {
+      --mc-red: #DA291C;
+      --mc-red-dark: #B51F14;
+      --mc-yellow: #FFC72C;
+      --mc-yellow-dark: #E5AA00;
+      --mc-yellow-soft: #FFF3CC;
+      --bg-cream: #FFF9F0;
+      --card-bg: #FFFFFF;
+      --text-main: #27251F;
+      --text-muted: #6B655D;
+      --border-soft: #EFE4D2;
+      --green-save: #1F8A4C;
+      --green-soft: #E8F7EE;
+      --shadow-sm: 0 4px 14px rgba(39, 37, 31, 0.06);
+      --shadow-md: 0 10px 28px rgba(39, 37, 31, 0.10);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-cream);
+      color: var(--text-main);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Hero Header */
+    .hero {
+      background: linear-gradient(135deg, var(--mc-red) 0%, #B81D13 100%);
+      color: #FFFFFF;
+      padding: 26px 16px 56px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -60px;
+      top: -60px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: rgba(255, 199, 44, 0.14);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-logo {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: var(--mc-yellow);
+      color: var(--mc-red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 900;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: clamp(1.35rem, 2.8vw, 1.9rem);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-text p {
+      margin: 4px 0 0;
+      font-size: 0.94rem;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .custom-price-badge {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 199, 44, 0.22);
+      border: 1px solid rgba(255, 199, 44, 0.65);
+      color: #FFF7DB;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .custom-price-badge.visible {
+      display: inline-flex;
+    }
+
+    .btn-settings {
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      font-family: inherit;
+    }
+
+    .btn-settings:hover {
+      background: rgba(255, 255, 255, 0.28);
+      transform: translateY(-1px);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1160px;
+      margin: -34px auto 48px;
+      padding: 0 16px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Control Panel Card */
+    .control-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-soft);
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .control-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .section-label {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .budget-input-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .currency-box {
+      display: inline-flex;
+      align-items: center;
+      background: #FFFDF8;
+      border: 2px solid var(--mc-yellow);
+      border-radius: var(--radius-md);
+      padding: 4px 12px;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .currency-box span {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--mc-red);
+      margin-right: 4px;
+    }
+
+    .currency-box input[type="number"] {
+      width: 92px;
+      border: none;
+      background: transparent;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text-main);
+      outline: none;
+      font-family: inherit;
+    }
+
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip-btn {
+      border: 1.5px solid var(--border-soft);
+      background: #FFFDF9;
+      color: var(--text-main);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s;
+      font-family: inherit;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--mc-yellow-dark);
+      background: var(--mc-yellow-soft);
+    }
+
+    .chip-btn.active {
+      background: var(--mc-yellow);
+      border-color: var(--mc-yellow-dark);
+      color: #27251F;
+      box-shadow: 0 3px 10px rgba(255, 199, 44, 0.35);
+    }
+
+    .slider-wrap {
+      padding: 4px 0;
+    }
+
+    .budget-slider {
+      width: 100%;
+      accent-color: var(--mc-red);
+      cursor: pointer;
+      height: 8px;
+    }
+
+    .slider-scale {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Toggles */
+    .toggles-box {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: #FFFBF4;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .toggle-info strong {
+      display: block;
+      font-size: 0.96rem;
+      color: var(--text-main);
+    }
+
+    .toggle-info small {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 50px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .switch-slider {
+      position: absolute;
+      inset: 0;
+      background: #D6CEC2;
+      border-radius: 999px;
+      transition: 0.22s;
+    }
+
+    .switch-slider::before {
+      content: "";
+      position: absolute;
+      height: 22px;
+      width: 22px;
+      left: 3px;
+      top: 3px;
+      background: #FFFFFF;
+      border-radius: 50%;
+      transition: 0.22s;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.18);
+    }
+
+    .switch input:checked + .switch-slider {
+      background: var(--mc-red);
+    }
+
+    .switch input:checked + .switch-slider::before {
+      transform: translateX(22px);
+    }
+
+    /* Main Action Buttons */
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px dashed var(--border-soft);
+    }
+
+    .btn-primary {
+      flex: 1 1 240px;
+      background: linear-gradient(135deg, var(--mc-red) 0%, var(--mc-red-dark) 100%);
+      color: #FFFFFF;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 14px 22px;
+      font-size: 1.08rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(218, 41, 28, 0.28);
+      transition: transform 0.15s, box-shadow 0.2s;
+      font-family: inherit;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 9px 22px rgba(218, 41, 28, 0.34);
+    }
+
+    .btn-secondary {
+      flex: 0 1 210px;
+      background: var(--mc-yellow);
+      color: var(--text-main);
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 14px 20px;
+      font-size: 1.02rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 5px 14px rgba(255, 199, 44, 0.32);
+      transition: transform 0.15s, background 0.2s;
+      font-family: inherit;
+    }
+
+    .btn-secondary:hover {
+      background: #FFD14D;
+      transform: translateY(-2px);
+    }
+
+    /* Results Header */
+    .results-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .results-header h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mode-pill {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--mc-yellow-soft);
+      color: #8A5A00;
+      border: 1px solid #F6D87E;
+    }
+
+    /* Results Grid */
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .combo-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      border: 2px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+      animation: fadeSlideUp 0.3s ease both;
+    }
+
+    .combo-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .combo-card.rank-1 {
+      border-color: var(--mc-yellow);
+      box-shadow: 0 10px 28px rgba(218, 41, 28, 0.10);
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card-ribbon {
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #FFF6E5;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .combo-card.rank-1 .card-ribbon {
+      background: linear-gradient(90deg, #FFE082 0%, #FFC72C 100%);
+      border-bottom-color: #F0B400;
+    }
+
+    .rank-title {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text-main);
+    }
+
+    .save-badge {
+      background: var(--green-save);
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .save-badge.zero {
+      background: #8D857B;
+    }
+
+    .card-body {
+      padding: 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .metric-box {
+      background: #FFFBF5;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+    }
+
+    .metric-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .metric-val {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .metric-val.price {
+      color: var(--mc-red);
+    }
+
+    .satiety-bar-wrap {
+      background: #F4ECE0;
+      height: 8px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+
+    .satiety-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--mc-yellow) 0%, var(--mc-red) 100%);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .steps-title {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin: 0 0 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .steps-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 9px 10px;
+      background: #FFFCF7;
+      border: 1px solid #F2E8D8;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+    }
+
+    .step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--mc-red);
+      color: #FFFFFF;
+      font-size: 0.76rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .step-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .step-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    .tag-1plus1 {
+      background: #FFE5E2;
+      color: var(--mc-red-dark);
+    }
+
+    .tag-sweetheart {
+      background: #FCE4EC;
+      color: #AD1457;
+    }
+
+    .tag-combo {
+      background: #FFF3CD;
+      color: #8A5A00;
+    }
+
+    .tag-single {
+      background: #EFEBE9;
+      color: #4E4A44;
+    }
+
+    .step-name {
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .step-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .card-footer {
+      padding: 0 16px 16px;
+    }
+
+    .btn-copy {
+      width: 100%;
+      background: #FFF7E2;
+      border: 1.5px solid #F2D37E;
+      color: var(--text-main);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s;
+      font-family: inherit;
+    }
+
+    .btn-copy:hover {
+      background: var(--mc-yellow);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      background: var(--card-bg);
+      border: 2px dashed #E2D5C1;
+      border-radius: var(--radius-lg);
+      padding: 36px 20px;
+      text-align: center;
+    }
+
+    .empty-state h3 {
+      margin: 0 0 8px;
+      color: var(--mc-red);
+    }
+
+    .empty-state p {
+      margin: 0;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    .footer-note {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(39, 37, 31, 0.56);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background: #FFFFFF;
+      width: 100%;
+      max-width: 780px;
+      max-height: 88vh;
+      border-radius: var(--radius-lg);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.25);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      background: var(--mc-red);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-header h3 {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 800;
+    }
+
+    .modal-close {
+      background: transparent;
+      border: none;
+      color: #FFFFFF;
+      font-size: 1.4rem;
+      cursor: pointer;
+      line-height: 1;
+      padding: 4px 8px;
+    }
+
+    .modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .price-group h4 {
+      margin: 0 0 10px;
+      font-size: 0.96rem;
+      color: var(--mc-red-dark);
+      border-bottom: 1px solid var(--border-soft);
+      padding-bottom: 6px;
+    }
+
+    .price-edit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .price-edit-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #FFFBF4;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      font-size: 0.88rem;
+    }
+
+    .price-edit-item label {
+      font-weight: 600;
+      flex: 1;
+    }
+
+    .price-edit-item input {
+      width: 68px;
+      padding: 5px 7px;
+      border: 1.5px solid #D9CEBE;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-align: right;
+      font-family: inherit;
+    }
+
+    .modal-footer {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border-soft);
+      background: #FFFDF9;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .btn-modal-reset {
+      background: #F5EFE6;
+      color: var(--text-main);
+      border: 1px solid #D9CEBE;
+      padding: 9px 15px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-modal-save {
+      background: var(--mc-red);
+      color: #FFFFFF;
+      border: none;
+      padding: 9px 18px;
+      border-radius: var(--radius-sm);
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    @media (max-width: 960px) {
+      .results-grid {
+        grid-template-columns: 1fr;
+      }
+      .control-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">M</div>
+        <div class="brand-text">
+          <h1>McSavior 麥當勞月底救星</h1>
+          <p>輸入預算與優惠狀態，一鍵算出飽足感最大化的點餐攻略</p>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <span id="customPriceBadge" class="custom-price-badge">已套用自訂價格</span>
+        <button type="button" id="openPriceModalBtn" class="btn-settings">⚙️ 調整菜單價格</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="control-card" aria-label="配餐條件設定">
+      <div class="control-grid">
+        <div>
+          <div class="section-label">
+            <span>💰 預算上限（NT$50 ~ NT$500）</span>
+            <span id="budgetHintText">目前設定：$150</span>
+          </div>
+          <div class="budget-input-row">
+            <div class="currency-box">
+              <span>$</span>
+              <input type="number" id="budgetInput" min="50" max="500" step="1" value="150" aria-label="預算上限" />
+            </div>
+            <div class="quick-chips" role="group" aria-label="快速金額">
+              <button type="button" class="chip-btn" data-budget="100">$100</button>
+              <button type="button" class="chip-btn active" data-budget="150">$150</button>
+              <button type="button" class="chip-btn" data-budget="200">$200</button>
+              <button type="button" class="chip-btn" data-budget="300">$300</button>
+            </div>
+          </div>
+          <div class="slider-wrap">
+            <input type="range" id="budgetSlider" class="budget-slider" min="50" max="500" step="1" value="150" aria-label="預算滑桿" />
+            <div class="slider-scale">
+              <span>$50</span>
+              <span>$150</span>
+              <span>$300</span>
+              <span>$500</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="toggles-box">
+          <label class="toggle-row" for="sweetheartToggle">
+            <div class="toggle-info">
+              <strong>💳 我有甜心卡（買 A 送 B）</strong>
+              <small>開啟後會自動配對大薯、鷄塊、飲料買一送一</small>
+            </div>
+            <span class="switch">
+              <input type="checkbox" id="sweetheartToggle" checked />
+              <span class="switch-slider"></span>
+            </span>
+          </label>
+
+          <label class="toggle-row" for="drinkToggle">
+            <div class="toggle-info">
+              <strong>🥤 一定要有飲料 / 湯品</strong>
+              <small>避免配出全乾糧，至少包含一杯飲料或玉米湯</small>
+            </div>
+            <span class="switch">
+              <input type="checkbox" id="drinkToggle" checked />
+              <span class="switch-slider"></span>
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <div class="action-bar">
+        <button type="button" id="optimizeBtn" class="btn-primary">🍔 一鍵幫我配餐</button>
+        <button type="button" id="shuffleBtn" class="btn-secondary">🎲 換一組試試</button>
+      </div>
+    </section>
+
+    <section aria-live="polite">
+      <div class="results-header">
+        <h2>📋 推薦點餐攻略 Top 3</h2>
+        <span id="modeIndicator" class="mode-pill">最佳化模式：飽足感優先</span>
+      </div>
+      <div id="resultsGrid" class="results-grid"></div>
+    </section>
+
+    <p class="footer-note">
+      內建菜單資料更新日期：<span id="menuUpdatedDate">2026-12-01</span> ｜ 單一檔案離線運作，價格微調將自動儲存在您的瀏覽器中
+    </p>
+  </main>
+
+  <!-- 價格微調彈窗 -->
+  <div id="priceModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="priceModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="priceModalTitle">⚙️ 調整菜單價格（即時儲存至本機）</h3>
+        <button type="button" id="closePriceModalBtn" class="modal-close" aria-label="關閉">×</button>
+      </div>
+      <div id="priceModalBody" class="modal-body"></div>
+      <div class="modal-footer">
+        <button type="button" id="resetPricesBtn" class="btn-modal-reset">↺ 恢復預設價格</button>
+        <button type="button" id="savePricesBtn" class="btn-modal-save">💾 儲存並重新配餐</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_MENU_DATA = {
+      last_updated: "2026-12-01",
+      // 1. 一般單點
+      single_items: [
+        { id: "b01", name: "吉事漢堡", category: "main", price: 48, kcal: 300, satiety_score: 35 },
+        { id: "b02", name: "麥香鷄", category: "main", price: 48, kcal: 360, satiety_score: 40 },
+        { id: "b03", name: "麥香魚", category: "main", price: 52, kcal: 330, satiety_score: 38 },
+        { id: "b04", name: "雙層牛肉吉事堡", category: "main", price: 69, kcal: 450, satiety_score: 55 },
+        { id: "b05", name: "勁辣鷄腿堡", category: "main", price: 78, kcal: 490, satiety_score: 60 },
+        { id: "b06", name: "大麥克", category: "main", price: 78, kcal: 550, satiety_score: 65 },
+        { id: "s01", name: "小薯", category: "side", price: 40, kcal: 230, satiety_score: 25 },
+        { id: "s02", name: "中薯", category: "side", price: 50, kcal: 330, satiety_score: 35 },
+        { id: "s03", name: "大薯", category: "side", price: 66, kcal: 470, satiety_score: 50 },
+        { id: "s04", name: "麥克鷄塊(6塊)", category: "side", price: 66, kcal: 270, satiety_score: 35 },
+        { id: "s05", name: "蘋果派", category: "side", price: 38, kcal: 230, satiety_score: 25 },
+        { id: "d01", name: "小杯玉米湯", category: "drink", price: 42, kcal: 90, satiety_score: 15 },
+        { id: "d02", name: "中杯可樂", category: "drink", price: 38, kcal: 150, satiety_score: 10 }
+      ],
+      // 2. 超值全餐（主餐 + 中薯 + 中飲）
+      combo_meals: [
+        { id: "c01", name: "雙層牛肉吉事堡+中薯+中飲", price: 134, kcal: 930, satiety_score: 100 },
+        { id: "c02", name: "勁辣鷄腿堡+中薯+中飲", price: 143, kcal: 970, satiety_score: 105 },
+        { id: "c03", name: "大麥克+中薯+中飲", price: 143, kcal: 1030, satiety_score: 110 }
+      ],
+      // 3. 1+1 星級點 ($50 / $69)
+      one_plus_one: {
+        tier_50: {
+          price: 50,
+          red_zone: [
+            { name: "吉事漢堡", orig_price: 48, kcal: 300, satiety_score: 35 },
+            { name: "麥香鷄", orig_price: 48, kcal: 360, satiety_score: 40 },
+            { name: "麥克鷄塊(4塊)", orig_price: 48, kcal: 180, satiety_score: 25 }
+          ],
+          white_zone: [
+            { name: "小杯玉米湯", orig_price: 42, kcal: 90, satiety_score: 15 },
+            { name: "小杯可樂", orig_price: 33, kcal: 110, satiety_score: 8 }
+          ]
+        },
+        tier_69: {
+          price: 69,
+          red_zone: [
+            { name: "雙層牛肉吉事堡", orig_price: 69, kcal: 450, satiety_score: 55 },
+            { name: "麥克鷄塊(6塊)", orig_price: 66, kcal: 270, satiety_score: 35 },
+            { name: "勁辣香鷄翅(2塊)", orig_price: 49, kcal: 260, satiety_score: 30 }
+          ],
+          white_zone: [
+            { name: "小薯", orig_price: 40, kcal: 230, satiety_score: 25 },
+            { name: "小杯玉米湯", orig_price: 42, kcal: 90, satiety_score: 15 }
+          ]
+        }
+      },
+      // 4. 甜心卡（買 A 送 B）
+      sweetheart_card: {
+        zone_a: [
+          { name: "大薯", price: 66, kcal: 470, satiety_score: 50 },
+          { name: "麥克鷄塊(6塊)", price: 66, kcal: 270, satiety_score: 35 },
+          { name: "大杯可樂", price: 45, kcal: 210, satiety_score: 12 }
+        ],
+        zone_b: [
+          { name: "小薯", orig_price: 40, kcal: 230, satiety_score: 25 },
+          { name: "蛋捲冰淇淋", orig_price: 18, kcal: 140, satiety_score: 15 },
+          { name: "中杯飲料", orig_price: 38, kcal: 150, satiety_score: 10 }
+        ]
+      }
+    };
+
+    const STORAGE_KEY = "mcsavior_custom_menu_v1";
+
+    function cloneData(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function loadMenuData() {
+      try {
+        if (typeof localStorage !== "undefined") {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed.single_items && parsed.combo_meals && parsed.one_plus_one && parsed.sweetheart_card) {
+              return parsed;
+            }
+          }
+        }
+      } catch (e) {
+        // Ignore storage errors in restricted file:// contexts
+      }
+      return cloneData(DEFAULT_MENU_DATA);
+    }
+
+    function saveMenuData(data) {
+      try {
+        if (typeof localStorage !== "undefined") {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        }
+      } catch (e) {
+        // Ignore storage errors
+      }
+    }
+
+    function hasCustomPrices(data) {
+      return JSON.stringify(data) !== JSON.stringify(DEFAULT_MENU_DATA);
+    }
+
+    let MENU_DATA = loadMenuData();
+
+    function isDrinkName(name) {
+      return /湯|可樂|飲料|茶|咖啡/.test(name || "");
+    }
+
+    function getSinglePriceMap(menuData) {
+      const map = {};
+      menuData.single_items.forEach((item) => {
+        map[item.name] = item.price;
+      });
+      return map;
+    }
+
+    function computeComboOrigPrice(combo, priceMap) {
+      const mainName = combo.name.split("+")[0];
+      const mainPrice = priceMap[mainName];
+      const friesPrice = priceMap["中薯"];
+      const drinkPrice = priceMap["中杯可樂"];
+      if (typeof mainPrice === "number" && typeof friesPrice === "number" && typeof drinkPrice === "number") {
+        return mainPrice + friesPrice + drinkPrice;
+      }
+      const fallbackMap = {
+        c01: 157,
+        c02: 166,
+        c03: 166
+      };
+      return Math.max(combo.price, fallbackMap[combo.id] || combo.price);
+    }
+
+    /**
+     * 將菜單轉換為演算法候選池
+     */
+    function buildCandidatePool(menuData, hasSweetheartCard) {
+      const pool = [];
+      const priceMap = getSinglePriceMap(menuData);
+
+      // 1. 一般單點
+      menuData.single_items.forEach((item) => {
+        pool.push({
+          id: "single_" + item.id,
+          tag: "單點",
+          tagClass: "tag-single",
+          displayName: item.name,
+          mainKey: item.category === "main" ? item.name : item.id,
+          price: Math.max(1, Math.round(item.price)),
+          orig_price: Math.max(1, Math.round(item.price)),
+          kcal: item.kcal,
+          satiety_score: item.satiety_score,
+          hasDrink: item.category === "drink" || isDrinkName(item.name)
+        });
+      });
+
+      // 2. 超值全餐
+      menuData.combo_meals.forEach((combo) => {
+        const origPrice = computeComboOrigPrice(combo, priceMap);
+        pool.push({
+          id: "combo_" + combo.id,
+          tag: "超值全餐",
+          tagClass: "tag-combo",
+          displayName: combo.name,
+          mainKey: combo.name.split("+")[0],
+          price: Math.max(1, Math.round(combo.price)),
+          orig_price: Math.max(Math.round(combo.price), Math.round(origPrice)),
+          kcal: combo.kcal,
+          satiety_score: combo.satiety_score,
+          hasDrink: true
+        });
+      });
+
+      // 3. 1+1 星級點 ($50 / $69)
+      const tiers = [
+        { key: "t50", data: menuData.one_plus_one.tier_50 },
+        { key: "t69", data: menuData.one_plus_one.tier_69 }
+      ];
+      tiers.forEach(({ key, data }) => {
+        const tierPrice = Math.max(1, Math.round(data.price));
+        data.red_zone.forEach((red, rIdx) => {
+          data.white_zone.forEach((white, wIdx) => {
+            const origSum = Math.max(tierPrice, Math.round(red.orig_price + white.orig_price));
+            pool.push({
+              id: `1p1_${key}_${rIdx}_${wIdx}`,
+              tag: `1+1星級點 $${tierPrice}`,
+              tagClass: "tag-1plus1",
+              displayName: `${red.name} + ${white.name}`,
+              mainKey: red.name,
+              price: tierPrice,
+              orig_price: origSum,
+              kcal: red.kcal + white.kcal,
+              satiety_score: red.satiety_score + white.satiety_score,
+              hasDrink: isDrinkName(red.name) || isDrinkName(white.name)
+            });
+          });
+        });
+      });
+
+      // 4. 甜心卡（買 A 送 B）
+      if (hasSweetheartCard) {
+        const { zone_a, zone_b } = menuData.sweetheart_card;
+        zone_a.forEach((aItem, aIdx) => {
+          zone_b.forEach((bItem, bIdx) => {
+            const aPrice = Math.max(1, Math.round(aItem.price));
+            const origSum = Math.max(aPrice, Math.round(aPrice + bItem.orig_price));
+            pool.push({
+              id: `sweet_${aIdx}_${bIdx}`,
+              tag: `甜心卡 $${aPrice}`,
+              tagClass: "tag-sweetheart",
+              displayName: `買 ${aItem.name} 送 ${bItem.name}`,
+              mainKey: `sweet_${aItem.name}`,
+              price: aPrice,
+              orig_price: origSum,
+              kcal: aItem.kcal + bItem.kcal,
+              satiety_score: aItem.satiety_score + bItem.satiety_score,
+              hasDrink: isDrinkName(aItem.name) || isDrinkName(bItem.name)
+            });
+          });
+        });
+      }
+
+      return pool;
+    }
+
+    /**
+     * 比較兩個 DP 狀態誰較優
+     */
+    function isBetterState(cand, curr) {
+      if (!curr) return true;
+      if (Math.abs(cand.objScore - curr.objScore) > 1e-6) {
+        return cand.objScore > curr.objScore;
+      }
+      if (cand.satiety !== curr.satiety) {
+        return cand.satiety > curr.satiety;
+      }
+      if (cand.kcal !== curr.kcal) {
+        return cand.kcal > curr.kcal;
+      }
+      if (cand.savings !== curr.savings) {
+        return cand.savings > curr.savings;
+      }
+      return cand.price < curr.price;
+    }
+
+    /**
+     * 0/1 有界背包 DP（每個品項最多重複 2 次，含飲料狀態 0/1）
+     */
+    function solveKnapsack(candidates, budget, mustHaveDrink, weightMap = {}, bannedIds = new Set()) {
+      const B = Math.max(0, Math.floor(budget));
+      const dp = [
+        new Array(B + 1).fill(null),
+        new Array(B + 1).fill(null)
+      ];
+      dp[0][0] = {
+        objScore: 0,
+        satiety: 0,
+        kcal: 0,
+        savings: 0,
+        price: 0,
+        items: []
+      };
+
+      // 展開每個候選品項最多 2 次
+      const expanded = [];
+      candidates.forEach((item) => {
+        if (bannedIds.has(item.id) || item.price > B) return;
+        const mult = weightMap[item.id] !== undefined ? weightMap[item.id] : 1.0;
+        for (let copy = 0; copy < 2; copy++) {
+          expanded.push({ item, mult });
+        }
+      });
+
+      for (let i = 0; i < expanded.length; i++) {
+        const { item, mult } = expanded[i];
+        const cost = item.price;
+        const drinkBit = item.hasDrink ? 1 : 0;
+        const gainObj = item.satiety_score * mult;
+        const gainSat = item.satiety_score;
+        const gainKcal = item.kcal;
+        const gainSave = Math.max(0, item.orig_price - item.price);
+
+        for (let w = B; w >= cost; w--) {
+          for (let d = 1; d >= 0; d--) {
+            const prev = dp[d][w - cost];
+            if (!prev) continue;
+            const nextD = d | drinkBit;
+            const candidateState = {
+              objScore: prev.objScore + gainObj,
+              satiety: prev.satiety + gainSat,
+              kcal: prev.kcal + gainKcal,
+              savings: prev.savings + gainSave,
+              price: prev.price + cost,
+              items: prev.items.concat(item)
+            };
+            if (isBetterState(candidateState, dp[nextD][w])) {
+              dp[nextD][w] = candidateState;
+            }
+          }
+        }
+      }
+
+      const targetStates = mustHaveDrink ? [1] : [0, 1];
+      let best = null;
+      for (let w = 0; w <= B; w++) {
+        for (const d of targetStates) {
+          const st = dp[d][w];
+          if (st && st.items.length > 0 && isBetterState(st, best)) {
+            best = st;
+          }
+        }
+      }
+
+      if (!best) return null;
+
+      const sortedIds = best.items.map((x) => x.id).sort();
+      const origTotal = best.items.reduce((acc, x) => acc + x.orig_price, 0);
+      return {
+        items: best.items,
+        totalPrice: best.price,
+        origTotal,
+        savings: Math.max(0, origTotal - best.price),
+        totalKcal: best.kcal,
+        totalSatiety: best.satiety,
+        hasDrink: best.items.some((x) => x.hasDrink),
+        signature: sortedIds.join("|")
+      };
+    }
+
+    /**
+     * 產生 Top 3 推薦組合
+     */
+    function generateTop3(budget, hasSweetheartCard, mustHaveDrink, isRandomMode = false, menuData = MENU_DATA) {
+      const candidates = buildCandidatePool(menuData, hasSweetheartCard);
+      const results = [];
+      const seenSignatures = new Set();
+
+      if (!isRandomMode) {
+        // 第 1 名：全局最佳解「🏆 最強飽足王」
+        const first = solveKnapsack(candidates, budget, mustHaveDrink);
+        if (!first) return [];
+        results.push({ ...first, rankLabel: "🏆 最強飽足王" });
+        seenSignatures.add(first.signature);
+
+        const rankLabels = ["🍔 主食換換味", "🍟 超值變化組"];
+        for (let r = 0; r < 2; r++) {
+          const usedIds = new Set();
+          const usedMainKeys = new Set();
+          results.forEach((res) => {
+            res.items.forEach((it) => {
+              usedIds.add(it.id);
+              usedMainKeys.add(it.mainKey);
+            });
+          });
+
+          const weightMap = {};
+          candidates.forEach((c) => {
+            let w = 1.0;
+            if (usedIds.has(c.id)) w *= 0.72;
+            else if (usedMainKeys.has(c.mainKey)) w *= 0.80;
+            weightMap[c.id] = w;
+          });
+
+          let nextSol = solveKnapsack(candidates, budget, mustHaveDrink, weightMap);
+          if (!nextSol || seenSignatures.has(nextSol.signature)) {
+            // 若仍重複，嘗試禁用前幾名中飽足感最高的單一項目
+            const banned = new Set();
+            for (const prevRes of results) {
+              const sortedBySat = [...prevRes.items].sort((a, b) => b.satiety_score - a.satiety_score);
+              for (const topItem of sortedBySat) {
+                if (!banned.has(topItem.id)) {
+                  banned.add(topItem.id);
+                  break;
+                }
+              }
+              const altSol = solveKnapsack(candidates, budget, mustHaveDrink, weightMap, banned);
+              if (altSol && !seenSignatures.has(altSol.signature)) {
+                nextSol = altSol;
+                break;
+              }
+            }
+          }
+
+          if (nextSol && !seenSignatures.has(nextSol.signature)) {
+            seenSignatures.add(nextSol.signature);
+            results.push({ ...nextSol, rankLabel: rankLabels[r] });
+          }
+        }
+      } else {
+        // 隨機變化模式：透過權重擾動產生 3 組不同推薦
+        const shuffleLabels = ["🎲 驚喜推薦 #1", "🎲 驚喜推薦 #2", "🎲 驚喜推薦 #3"];
+        for (let attempt = 0; attempt < 18 && results.length < 3; attempt++) {
+          const weightMap = {};
+          candidates.forEach((c) => {
+            weightMap[c.id] = 0.78 + Math.random() * 0.44;
+          });
+          const sol = solveKnapsack(candidates, budget, mustHaveDrink, weightMap);
+          if (sol && !seenSignatures.has(sol.signature)) {
+            seenSignatures.add(sol.signature);
+            results.push({ ...sol, rankLabel: shuffleLabels[results.length] });
+          }
+        }
+        // 若隨機探索不足 3 組，補上標準解
+        if (results.length === 0) {
+          const fallback = solveKnapsack(candidates, budget, mustHaveDrink);
+          if (fallback) results.push({ ...fallback, rankLabel: "🏆 最強飽足王" });
+        }
+      }
+
+      return results;
+    }
+
+    // ================= UI 渲染與互動邏輯 =================
+    function groupItemsForDisplay(items) {
+      const grouped = new Map();
+      items.forEach((item) => {
+        if (grouped.has(item.id)) {
+          grouped.get(item.id).count += 1;
+        } else {
+          grouped.set(item.id, { item, count: 1 });
+        }
+      });
+      return Array.from(grouped.values());
+    }
+
+    function copyTextFallback(text) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    }
+
+    function formatComboClipboardText(combo, budget) {
+      const grouped = groupItemsForDisplay(combo.items);
+      const lines = [
+        `【McSavior 麥當勞月底救星】${combo.rankLabel}`,
+        `總花費：$${combo.totalPrice}（預算 $${budget}，剩餘 $${budget - combo.totalPrice}，現省 $${combo.savings}）`,
+        `總熱量：${combo.totalKcal} kcal｜飽足感指數：${combo.totalSatiety}`,
+        `點餐步驟：`
+      ];
+      grouped.forEach(({ item, count }, idx) => {
+        const qty = count > 1 ? ` ×${count}` : "";
+        lines.push(`${idx + 1}. [${item.tag}] ${item.displayName}${qty}（$${item.price * count}）`);
+      });
+      return lines.join("\n");
+    }
+
+    function renderResults(results, budget, isRandomMode) {
+      const grid = document.getElementById("resultsGrid");
+      const modeIndicator = document.getElementById("modeIndicator");
+      modeIndicator.textContent = isRandomMode ? "🎲 隨機靈感模式" : "最佳化模式：飽足感優先";
+
+      if (!results || results.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state">
+            <h3>😅 這個預算暫時配不出符合條件的組合</h3>
+            <p>請嘗試提高預算金額，或暫時關閉「一定要有飲料 / 湯品」開關後再試一次！</p>
+          </div>
+        `;
+        return;
+      }
+
+      const maxSat = Math.max(...results.map((r) => r.totalSatiety), 1);
+      grid.innerHTML = "";
+
+      results.forEach((combo, idx) => {
+        const card = document.createElement("article");
+        card.className = `combo-card ${idx === 0 ? "rank-1" : ""}`;
+        card.style.animationDelay = `${idx * 0.06}s`;
+
+        const remain = Math.max(0, budget - combo.totalPrice);
+        const satPercent = Math.min(100, Math.round((combo.totalSatiety / Math.max(maxSat, 100)) * 100));
+        const grouped = groupItemsForDisplay(combo.items);
+
+        const stepsHtml = grouped.map(({ item, count }, sIdx) => {
+          const qtyBadge = count > 1 ? ` <strong>×${count}</strong>` : "";
+          return `
+            <li class="step-item">
+              <span class="step-num">${sIdx + 1}</span>
+              <div class="step-content">
+                <div>
+                  <span class="step-tag ${item.tagClass}">${item.tag}</span>
+                  <span class="step-name">${item.displayName}${qtyBadge}</span>
+                </div>
+                <div class="step-meta">花費 $${item.price * count}（原價 $${item.orig_price * count}）｜${item.kcal * count} kcal｜飽足感 ${item.satiety_score * count}</div>
+              </div>
+            </li>
+          `;
+        }).join("");
+
+        card.innerHTML = `
+          <div class="card-ribbon">
+            <span class="rank-title">${combo.rankLabel}</span>
+            <span class="save-badge ${combo.savings === 0 ? "zero" : ""}">
+              ${combo.savings > 0 ? `現省 $${combo.savings}` : "原價組合"}
+            </span>
+          </div>
+          <div class="card-body">
+            <div class="metrics-grid">
+              <div class="metric-box">
+                <span class="metric-label">組合總價</span>
+                <span class="metric-val price">$${combo.totalPrice}</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">預算剩餘</span>
+                <span class="metric-val">$${remain}</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">總熱量</span>
+                <span class="metric-val">${combo.totalKcal} kcal</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">飽足感指數</span>
+                <span class="metric-val">${combo.totalSatiety} 分</span>
+                <div class="satiety-bar-wrap">
+                  <div class="satiety-bar-fill" style="width: ${satPercent}%"></div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <p class="steps-title">點餐機操作步驟</p>
+              <ul class="steps-list">${stepsHtml}</ul>
+            </div>
+          </div>
+          <div class="card-footer">
+            <button type="button" class="btn-copy">📋 複製點餐清單</button>
+          </div>
+        `;
+
+        const copyBtn = card.querySelector(".btn-copy");
+        copyBtn.addEventListener("click", async () => {
+          const text = formatComboClipboardText(combo, budget);
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(text);
+            } else {
+              copyTextFallback(text);
+            }
+          } catch (err) {
+            copyTextFallback(text);
+          }
+          const orig = copyBtn.textContent;
+          copyBtn.textContent = "✅ 已複製到剪貼簿！";
+          setTimeout(() => {
+            copyBtn.textContent = orig;
+          }, 1500);
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    function getClampedBudget() {
+      const raw = Number(document.getElementById("budgetInput").value);
+      if (Number.isNaN(raw) || raw < 50) return 50;
+      if (raw > 500) return 500;
+      return Math.round(raw);
+    }
+
+    function syncBudgetUI(val) {
+      const clamped = Math.max(50, Math.min(500, Math.round(val)));
+      document.getElementById("budgetInput").value = clamped;
+      document.getElementById("budgetSlider").value = clamped;
+      document.getElementById("budgetHintText").textContent = `目前設定：$${clamped}`;
+      document.querySelectorAll(".chip-btn").forEach((btn) => {
+        btn.classList.toggle("active", Number(btn.dataset.budget) === clamped);
+      });
+    }
+
+    function runCalculation(isRandomMode = false) {
+      const budget = getClampedBudget();
+      syncBudgetUI(budget);
+      const hasSweetheart = document.getElementById("sweetheartToggle").checked;
+      const mustDrink = document.getElementById("drinkToggle").checked;
+      const results = generateTop3(budget, hasSweetheart, mustDrink, isRandomMode, MENU_DATA);
+      renderResults(results, budget, isRandomMode);
+    }
+
+    // ================= 價格微調彈窗 =================
+    function updateCustomBadge() {
+      const badge = document.getElementById("customPriceBadge");
+      badge.classList.toggle("visible", hasCustomPrices(MENU_DATA));
+    }
+
+    function renderPriceEditor() {
+      const body = document.getElementById("priceModalBody");
+      body.innerHTML = "";
+
+      // 1. 一般單點
+      const singleGroup = document.createElement("div");
+      singleGroup.className = "price-group";
+      singleGroup.innerHTML = `<h4>🍔 一般單點品項</h4><div class="price-edit-grid"></div>`;
+      const singleGrid = singleGroup.querySelector(".price-edit-grid");
+      MENU_DATA.single_items.forEach((item, idx) => {
+        singleGrid.innerHTML += `
+          <div class="price-edit-item">
+            <label for="edit_single_${idx}">${item.name}</label>
+            <input id="edit_single_${idx}" type="number" min="1" max="500" data-type="single" data-idx="${idx}" value="${item.price}" />
+          </div>
+        `;
+      });
+      body.appendChild(singleGroup);
+
+      // 2. 超值全餐
+      const comboGroup = document.createElement("div");
+      comboGroup.className = "price-group";
+      comboGroup.innerHTML = `<h4>🍟 超值全餐（主餐 + 中薯 + 中飲）</h4><div class="price-edit-grid"></div>`;
+      const comboGrid = comboGroup.querySelector(".price-edit-grid");
+      MENU_DATA.combo_meals.forEach((item, idx) => {
+        comboGrid.innerHTML += `
+          <div class="price-edit-item">
+            <label for="edit_combo_${idx}">${item.name}</label>
+            <input id="edit_combo_${idx}" type="number" min="1" max="500" data-type="combo" data-idx="${idx}" value="${item.price}" />
+          </div>
+        `;
+      });
+      body.appendChild(comboGroup);
+
+      // 3. 1+1 星級點
+      const onePlusOneGroup = document.createElement("div");
+      onePlusOneGroup.className = "price-group";
+      onePlusOneGroup.innerHTML = `
+        <h4>⭐ 1+1 星級點組合價</h4>
+        <div class="price-edit-grid">
+          <div class="price-edit-item">
+            <label for="edit_t50">1+1 紅區+白區（$50 區）</label>
+            <input id="edit_t50" type="number" min="1" max="500" data-type="tier50" value="${MENU_DATA.one_plus_one.tier_50.price}" />
+          </div>
+          <div class="price-edit-item">
+            <label for="edit_t69">1+1 紅區+白區（$69 區）</label>
+            <input id="edit_t69" type="number" min="1" max="500" data-type="tier69" value="${MENU_DATA.one_plus_one.tier_69.price}" />
+          </div>
+        </div>
+      `;
+      body.appendChild(onePlusOneGroup);
+
+      // 4. 甜心卡 A 區
+      const sweetGroup = document.createElement("div");
+      sweetGroup.className = "price-group";
+      sweetGroup.innerHTML = `<h4>💳 甜心卡 A 區購買價（送 B 區）</h4><div class="price-edit-grid"></div>`;
+      const sweetGrid = sweetGroup.querySelector(".price-edit-grid");
+      MENU_DATA.sweetheart_card.zone_a.forEach((item, idx) => {
+        sweetGrid.innerHTML += `
+          <div class="price-edit-item">
+            <label for="edit_sweet_${idx}">${item.name}</label>
+            <input id="edit_sweet_${idx}" type="number" min="1" max="500" data-type="sweet_a" data-idx="${idx}" value="${item.price}" />
+          </div>
+        `;
+      });
+      body.appendChild(sweetGroup);
+    }
+
+    function openPriceModal() {
+      renderPriceEditor();
+      document.getElementById("priceModal").classList.add("open");
+    }
+
+    function closePriceModal() {
+      document.getElementById("priceModal").classList.remove("open");
+    }
+
+    function applyEditedPrices() {
+      const inputs = document.querySelectorAll("#priceModalBody input[data-type]");
+      inputs.forEach((input) => {
+        const val = Math.max(1, Math.min(500, Math.round(Number(input.value) || 1)));
+        const type = input.dataset.type;
+        const idx = Number(input.dataset.idx);
+        if (type === "single") MENU_DATA.single_items[idx].price = val;
+        if (type === "combo") MENU_DATA.combo_meals[idx].price = val;
+        if (type === "tier50") MENU_DATA.one_plus_one.tier_50.price = val;
+        if (type === "tier69") MENU_DATA.one_plus_one.tier_69.price = val;
+        if (type === "sweet_a") MENU_DATA.sweetheart_card.zone_a[idx].price = val;
+      });
+      saveMenuData(MENU_DATA);
+      updateCustomBadge();
+      closePriceModal();
+      runCalculation(false);
+    }
+
+    function resetToDefaultPrices() {
+      MENU_DATA = cloneData(DEFAULT_MENU_DATA);
+      try {
+        if (typeof localStorage !== "undefined") {
+          localStorage.removeItem(STORAGE_KEY);
+        }
+      } catch (e) {
+        // Ignore storage errors
+      }
+      updateCustomBadge();
+      renderPriceEditor();
+      runCalculation(false);
+    }
+
+    // ================= 事件綁定與初始化 =================
+    function initApp() {
+      document.getElementById("menuUpdatedDate").textContent = MENU_DATA.last_updated || "2026-12-01";
+      updateCustomBadge();
+
+      const budgetInput = document.getElementById("budgetInput");
+      const budgetSlider = document.getElementById("budgetSlider");
+
+      budgetSlider.addEventListener("input", () => {
+        syncBudgetUI(Number(budgetSlider.value));
+      });
+      budgetSlider.addEventListener("change", () => {
+        runCalculation(false);
+      });
+
+      budgetInput.addEventListener("change", () => {
+        runCalculation(false);
+      });
+      budgetInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          runCalculation(false);
+        }
+      });
+
+      document.querySelectorAll(".chip-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          syncBudgetUI(Number(btn.dataset.budget));
+          runCalculation(false);
+        });
+      });
+
+      document.getElementById("sweetheartToggle").addEventListener("change", () => runCalculation(false));
+      document.getElementById("drinkToggle").addEventListener("change", () => runCalculation(false));
+      document.getElementById("optimizeBtn").addEventListener("click", () => runCalculation(false));
+      document.getElementById("shuffleBtn").addEventListener("click", () => runCalculation(true));
+
+      document.getElementById("openPriceModalBtn").addEventListener("click", openPriceModal);
+      document.getElementById("closePriceModalBtn").addEventListener("click", closePriceModal);
+      document.getElementById("savePricesBtn").addEventListener("click", applyEditedPrices);
+      document.getElementById("resetPricesBtn").addEventListener("click", resetToDefaultPrices);
+      document.getElementById("priceModal").addEventListener("click", (e) => {
+        if (e.target.id === "priceModal") closePriceModal();
+      });
+
+      runCalculation(false);
+    }
+
+    if (typeof document !== "undefined") {
+      document.addEventListener("DOMContentLoaded", initApp);
+    }
+  </script>
+</body>
+</html>
